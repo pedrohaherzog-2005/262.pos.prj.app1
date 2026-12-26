@@ -1,0 +1,11 @@
+target/
+*.jar
+*.class
+.idea/
+.vscode/
+venv/
+.run/
+*.log
+*.zip
+.env
+application-local.properties
