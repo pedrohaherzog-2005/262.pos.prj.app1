@@ -1,0 +1,53 @@
+﻿Inicio 2026-12-26T20:40:57.0820158-03:00 | Microsoft Windows NT 10.0.26300.0 | PS 5.1.26100.10248
+Eureka api-gateway:8080 UP
+Eureka chamados-service:8082 UP
+Eureka catalogo-servicos-service:8081 UP
+Eureka catalogo-servicos-service:8091 UP
+OK - OpenAPI /servicos
+OK - OpenAPI /chamados
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8081}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8091}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8081}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8091}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8081}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8091}
+Sequencia: 8081 -> 8091 -> 8081 -> 8091 -> 8081 -> 8091
+POST /api/servicos -> HTTP 201 {"ativo":true,"categoria":"Redes","id":6,"nome":"VPN teste 20261226-204057","prioridade":"ALTA","slaHoras":2,"versao":0}
+PUT /api/servicos/6 -> HTTP 200 {"ativo":true,"categoria":"Redes","id":6,"nome":"VPN teste 20261226-204057","prioridade":"ALTA","slaHoras":3,"versao":1}
+GET /api/servicos/6 -> HTTP 200 {"ativo":true,"categoria":"Redes","id":6,"nome":"VPN teste 20261226-204057","prioridade":"ALTA","slaHoras":3,"versao":1}
+POST /api/chamados -> HTTP 400 {"status":400,"mensagem":"Campo inválido: solicitante"}
+POST /api/chamados -> HTTP 201 {"abertura":"2026-12-26T23:41:22","descricao":"VPN indisponivel","encerramento":null,"id":6,"prazo":"2026-12-27T02:41:22","prioridade":"ALTA","servicoId":6,"solicitante":"teste@example.org","solucao":null,"status":"ABERTO","tecnico":null,"versao":0}
+OK - SLA de 3 horas
+PUT /api/chamados/6 -> HTTP 200 {"abertura":"2026-12-26T23:41:22","descricao":"VPN sem acesso desde ontem","encerramento":null,"id":6,"prazo":"2026-12-27T02:41:22","prioridade":"ALTA","servicoId":6,"solicitante":"teste@example.org","solucao":null,"status":"ABERTO","tecnico":null,"versao":1}
+DELETE /api/chamados/6 -> HTTP 204 
+GET /api/chamados/6 -> HTTP 404 {"status":404,"mensagem":"Chamado inexistente"}
+PUT /api/servicos/6 -> HTTP 200 {"ativo":false,"categoria":"Redes","id":6,"nome":"VPN teste 20261226-204057","prioridade":"ALTA","slaHoras":3,"versao":2}
+POST /api/chamados -> HTTP 409 {"status":409,"mensagem":"Serviço desativado"}
+DELETE /api/servicos/6 -> HTTP 204 
+POST /api/chamados -> HTTP 422 {"status":422,"mensagem":"Serviço inexistente"}
+POST /api/chamados -> HTTP 201 {"abertura":"2026-12-26T23:41:24","descricao":"VPN indisponivel","encerramento":null,"id":7,"prazo":"2026-12-27T01:41:24","prioridade":"ALTA","servicoId":1,"solicitante":"teste@example.org","solucao":null,"status":"ABERTO","tecnico":null,"versao":0}
+PATCH /api/chamados/7/encerramento -> HTTP 409 {"status":409,"mensagem":"Estado exigido: EM_ATENDIMENTO"}
+PATCH /api/chamados/7/atribuicao -> HTTP 200 {"abertura":"2026-12-26T23:41:24","descricao":"VPN indisponivel","encerramento":null,"id":7,"prazo":"2026-12-27T01:41:24","prioridade":"ALTA","servicoId":1,"solicitante":"teste@example.org","solucao":null,"status":"EM_ATENDIMENTO","tecnico":"Ana","versao":1}
+PATCH /api/chamados/7/encerramento -> HTTP 200 {"abertura":"2026-12-26T23:41:24","descricao":"VPN indisponivel","encerramento":"2026-12-26T23:41:24","id":7,"prazo":"2026-12-27T01:41:24","prioridade":"ALTA","servicoId":1,"solicitante":"teste@example.org","solucao":"Rota corrigida","status":"ENCERRADO","tecnico":"Ana","versao":2}
+OK - Encerramento
+Caos: interrompendo catalogo em 8081 e 8091
+POST /api/chamados -> HTTP 503 {"status":503,"mensagem":"Catálogo indisponível. Operação recusada sem SLA"}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"CLOSED"}
+POST /api/chamados -> HTTP 503 {"status":503,"mensagem":"Catálogo indisponível. Operação recusada sem SLA"}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"OPEN"}
+POST /api/chamados -> HTTP 503 {"status":503,"mensagem":"Circuito aberto. Tente novamente em 15 segundos"}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"OPEN"}
+POST /api/chamados -> HTTP 503 {"status":503,"mensagem":"Circuito aberto. Tente novamente em 15 segundos"}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"OPEN"}
+POST /api/chamados -> HTTP 503 {"status":503,"mensagem":"Circuito aberto. Tente novamente em 15 segundos"}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"OPEN"}
+OK - Circuito aberto
+OK - Sem abertura indevida (6 antes, 6 depois)
+GET /api/chamados/7 -> HTTP 200 {"abertura":"2026-12-26T23:41:24","descricao":"VPN indisponivel","encerramento":"2026-12-26T23:41:24","id":7,"prazo":"2026-12-27T01:41:24","prioridade":"ALTA","servicoId":1,"solicitante":"teste@example.org","solucao":"Rota corrigida","status":"ENCERRADO","tecnico":"Ana","versao":2}
+Restaurando as duas instancias
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8081}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"HALF_OPEN"}
+GET /api/chamados/previsao/1 -> HTTP 200 {"id":1,"prioridade":"ALTA","slaHoras":2,"ativo":true,"instanciaOrigem":8091}
+GET /api/chamados/circuito -> HTTP 200 {"estado":"CLOSED"}
+OK - Circuito recuperado
+Testes concluidos. SemCaos=False

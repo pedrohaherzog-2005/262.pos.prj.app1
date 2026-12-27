@@ -101,7 +101,7 @@ Invoke-RestMethod -Method Post -Uri "$api/chamados" -ContentType 'application/js
 
 ## 7. Documentação
 
-Na [pasta docs](docs/) estão [arquitetura e rotas](docs/arquitetura.md), [modelo de dados](docs/modelo-dados.md), [decisões e caos](docs/decisoes.md) e [capturas, diagnóstico e entrega](docs/evidencias/README.md).
+Na [pasta docs](docs/) estão [arquitetura e rotas](docs/arquitetura.md), [modelo de dados](docs/modelo-dados.md), [decisões e caos](docs/decisoes.md), [capturas, diagnóstico e entrega](docs/evidencias/README.md), [Problemas encontrados e soluções (Troubleshooting)](docs/evidencias/relatórios/ocorrencias.md) e [Transições do Circuit Breaker](docs/evidencias/relatórios/transicoes.txt).
 
 ## 8. Limitações e melhorias
 

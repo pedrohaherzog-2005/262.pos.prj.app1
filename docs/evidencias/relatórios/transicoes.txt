@@ -1,0 +1,3 @@
+C:\Users\pedro\code\262.pos.prj.app1\.run\8082.log:77:2026-12-26T20:41:26.881-03:00  INFO 30408 --- [chamados-service] [0.1-8082-exec-5] br.edu.pos.chamados.CatalogoClient       : Circuito State transition from CLOSED to OPEN
+C:\Users\pedro\code\262.pos.prj.app1\.run\8082.log:79:2026-12-26T20:42:46.057-03:00  INFO 30408 --- [chamados-service] [0.1-8082-exec-4] br.edu.pos.chamados.CatalogoClient       : Circuito State transition from OPEN to HALF_OPEN
+C:\Users\pedro\code\262.pos.prj.app1\.run\8082.log:80:2026-12-26T20:42:46.814-03:00  INFO 30408 --- [chamados-service] [0.1-8082-exec-7] br.edu.pos.chamados.CatalogoClient       : Circuito State transition from HALF_OPEN to CLOSED

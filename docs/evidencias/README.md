@@ -30,6 +30,17 @@ Os casos abaixo são orientações de diagnóstico. A especificação pede ao me
 | Porta 8080 ocupada | Get-NetTCPConnection -LocalPort 8080 -State Listen e Get-Process -Id seguido do número OwningProcess | Encerre a aplicação identificada pelo próprio menu ou use stop-all se for uma execução anterior deste projeto. |
 | Script baixado bloqueado | Get-ExecutionPolicy -List e Get-Item .\scripts\start-all.ps1 -Stream * | Após revisar o conteúdo, use Unblock-File nos scripts baixados. Respeite políticas administradas da máquina. |
 
+## Problemas encontrados e soluções
+
+Os problemas encontrados durante a execução do projeto no Windows
+e suas respectivas soluções estão documentados em
+[ocorrencias.md](relatórios/ocorrencias.md).
+
+## Transições do Circuit Breaker
+
+O registro das transições ocorridas durante o experimento de
+resiliência está disponível em [transicoes.txt](relatórios/transicoes.txt).
+
 ## GitHub e AVA
 
 Crie um repositório vazio no GitHub. Se privado, convide rfdouro e confirme o acesso. Revise, teste e registre cada etapa conforme avançar. Em equipe, cada integrante deve contribuir com a própria conta e atualizar a divisão de tarefas e o README. Não versione a pasta .run nem o conteúdo de target.
